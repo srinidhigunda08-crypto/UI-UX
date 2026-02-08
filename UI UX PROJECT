@@ -1,0 +1,70 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# Main window
+root = tk.Tk()
+root.title("Food Delivery App")
+root.geometry("450x600")
+root.config(bg="#f5f5f5")
+
+# Title
+title = tk.Label(root, text="🚚 Food Delivery App", font=("Arial", 20, "bold"), bg="#f5f5f5")
+title.pack(pady=10)
+
+# Menu
+menu = {
+    "Burger": 120,
+    "Pizza": 200,
+    "Sandwich": 80,
+    "Pasta": 150,
+    "Coffee": 50
+}
+
+# Variables
+name_var = tk.StringVar()
+address_var = tk.StringVar()
+food_var = tk.StringVar(value="Burger")
+qty_var = tk.IntVar(value=1)
+
+# Customer details
+tk.Label(root, text="Customer Name:", bg="#f5f5f5").pack(pady=3)
+tk.Entry(root, textvariable=name_var, width=30).pack()
+
+tk.Label(root, text="Delivery Address:", bg="#f5f5f5").pack(pady=3)
+tk.Entry(root, textvariable=address_var, width=30).pack()
+
+# Food selection
+tk.Label(root, text="Select Food:", bg="#f5f5f5").pack(pady=8)
+tk.OptionMenu(root, food_var, *menu.keys()).pack()
+
+# Quantity
+tk.Label(root, text="Quantity:", bg="#f5f5f5").pack(pady=5)
+tk.Entry(root, textvariable=qty_var, width=10).pack()
+
+# Bill display
+bill_box = tk.Text(root, height=12, width=45)
+bill_box.pack(pady=15)
+
+# Order function
+def place_order():
+    name = name_var.get()
+    address = address_var.get()
+    food = food_var.get()
+    qty = qty_var.get()
+
+    if name == "" or address == "":
+        messagebox.showerror("Error", "Please enter name and address")
+        return
+
+    if qty <= 0:
+        messagebox.showerror("Error", "Quantity must be greater than 0")
+        return
+
+    price = menu[food]
+    delivery_charge = 30
+    total = (price * qty) + delivery_charge
+
+    bill_box.delete("1.0", tk.END)
+
+    bill_box.insert(tk.END, "----- Delivery Bill -----\n\n")
+    bill_box.insert(tk.END, f"Name:_
